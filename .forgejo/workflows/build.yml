@@ -55,6 +55,9 @@ jobs:
           esac
           echo "tags=${TAGS}" >> "${GITHUB_OUTPUT}"
 
+      - name: Create modules dir
+        run: mkdir modules
+
       - name: Build image
         run: |
           docker build \
