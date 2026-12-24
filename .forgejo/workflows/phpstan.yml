@@ -28,5 +28,8 @@ jobs:
       - name: List Installed Dependencies
         run: composer show -D
 
+      - name: Create modules dir
+        run: mkdir modules
+
       - name: Run PHPStan
         run: ./vendor/bin/phpstan --error-format=github

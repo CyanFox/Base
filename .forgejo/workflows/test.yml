@@ -33,4 +33,6 @@ jobs:
         run: |
           cp .env.testing .env
 
+          mkdir modules
+
           php artisan test
