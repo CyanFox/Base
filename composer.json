@@ -75,7 +75,7 @@
             "@php artisan package:discover --ansi"
         ],
         "ide-helper": [
-            "@php -r \"if (class_exists('Barryvdh\\\\LaravelIdeHelper\\\\IdeHelperServiceProvider')) { foreach (['ide-helper:generate', 'ide-helper:meta', 'ide-helper:models -W -M -R'] as \\$command) { passthru(escapeshellarg(PHP_BINARY) . ' artisan ' . \\$command, \\$exitCode); if (\\$exitCode !== 0) { exit(\\$exitCode); } } }\""
+            "@php -r \"require 'vendor/autoload.php'; if (class_exists('Barryvdh\\\\LaravelIdeHelper\\\\IdeHelperServiceProvider')) { foreach (['ide-helper:generate', 'ide-helper:meta', 'ide-helper:models -W -M -R'] as \\$command) { passthru(escapeshellarg(PHP_BINARY) . ' artisan ' . \\$command, \\$exitCode); if (\\$exitCode !== 0) { exit(\\$exitCode); } } }\""
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
