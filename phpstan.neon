@@ -32,6 +32,12 @@ parameters:
         -
             message: '#^Call to an undefined method .+@anonymous/.+::view\(\)\.$#'
             path: *resources/views/livewire/*
+        # Livewire v4 single-file components are anonymous classes, so a tested
+        # instance() only resolves to the base Component type and its component
+        # methods (e.g. downloadFile()) look undefined on it.
+        -
+            message: '#^Call to an undefined method Livewire\\Component::.+\(\)\.$#'
+            path: *resources/views/livewire/*
         # Pest: inside it() closures $this is Pest\PendingCalls\TestCall, which proxies
         # unknown methods to the test case via __call.
         -
